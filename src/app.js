@@ -34,12 +34,6 @@ function sourceCard(s) {
   );
 }
 
-function links(s) {
-  const arr = [s.link, s.link2].filter(Boolean);
-  if (!arr.length) return null;
-  return h("p", { class: "src-links" }, "Источник: ", arr.map((l, k) => [k ? " · " : "", h("a", { href: l.href, target: "_blank", rel: "noopener" }, l.text)]));
-}
-
 /* ---------- экраны ---------- */
 function startScreen() {
   solved = DATA.slides.map(() => false);
@@ -52,7 +46,7 @@ function startScreen() {
         h("p", { class: "lead" }, DATA.start.text),
         h("div", { class: "actions" }, h("button", { class: "btn big", type: "button", onclick: () => slideScreen(0) }, DATA.start.button + " →"))
       ),
-      figure(DATA.start.img, DATA.start.imgAlt, DATA.start.imgCaption)
+      figure(DATA.start.img, DATA.start.imgAlt)
     )
   ));
 }
@@ -68,7 +62,7 @@ function slideScreen(i) {
     onSolved: (fb, block) => {
       solved[i] = true;
       axisBox.replaceChildren(axis(i));
-      block.append(h("div", { class: "discuss" }, h("b", {}, "Обсудите: "), s.discuss), links(s));
+      block.append(h("div", { class: "discuss" }, h("b", {}, "Обсудите: "), s.discuss));
       actions.append(h("button", { class: "btn", type: "button", onclick: () => last ? finalScreen() : slideScreen(i + 1) },
         last ? "К итогам →" : "Следующий документ →"));
       actions.querySelector("button").focus();
@@ -88,23 +82,6 @@ function slideScreen(i) {
   ));
 }
 
-function sourcesDialog() {
-  const items = [];
-  DATA.slides.forEach((s, i) => {
-    items.push(h("li", {}, h("b", {}, `${i + 1}. ${s.title}. `), s.sourceTitle + ". ",
-      [s.link, s.link2].filter(Boolean).map((l, k) => [k ? " · " : "", h("a", { href: l.href, target: "_blank", rel: "noopener" }, l.text)])));
-  });
-  const dlg = h("dialog", { class: "src-dlg wide", "aria-label": "Источники" },
-    h("h3", {}, "Источники"),
-    h("p", { class: "muted" }, "В интерактиве приведены пересказы документов, а не дословные цитаты."),
-    h("ol", { class: "src-list" }, items),
-    h("p", { class: "muted" }, DATA.start.imgCaption + "."),
-    h("div", { class: "actions" }, h("button", { class: "btn", type: "button", onclick: () => dlg.close() }, "Закрыть")));
-  dlg.addEventListener("close", () => dlg.remove());
-  document.body.append(dlg);
-  dlg.showModal();
-}
-
 function finalScreen() {
   header(-1);
   show(h("section", { class: "screen" },
@@ -116,7 +93,6 @@ function finalScreen() {
         h("li", { style: `animation-delay:${i * 90}ms` }, h("img", { src: s.icon, alt: "" }), h("b", {}, s.quality), h("span", {}, s.title)))),
       h("p", { class: "class-q" }, h("b", {}, "Вопрос: "), DATA.final.question),
       h("div", { class: "actions" },
-        h("button", { class: "btn ghost", type: "button", onclick: sourcesDialog }, "К источникам"),
         restartButton(startScreen, "Начать заново"))
     )
   ));
