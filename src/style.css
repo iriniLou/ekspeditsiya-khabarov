@@ -1,0 +1,58 @@
+@font-face { font-family: "Lora"; src: url(fonts/lora-cyr.woff2) format("woff2"); font-weight: 400 700; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
+@font-face { font-family: "Lora"; src: url(fonts/lora-lat.woff2) format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; font-display: swap; }
+@font-face { font-family: "Lora"; font-style: italic; src: url(fonts/lora-italic-cyr.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
+/* ===== ОФОРМЛЕНИЕ «Экспедиция „По следам Ерофея Хабарова“» ===== */
+:root {
+  --bg: #f4f2ed;
+  --card: #fdfcf9;
+  --ink: #262626;          /* графит */
+  --muted: #646460;
+  --line: #dedad0;
+  --accent: #2f5d50;       /* тёмно-зелёный */
+  --accent2: #b9644a;
+  --ok: #2f6b4f;  --ok-bg: #e7f1ea;
+  --bad: #a54d36; --bad-bg: #f7e8e2;
+  --focus: #5b3c99;
+  --radius: 14px;
+  --font-head: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+.top h1 { color: var(--accent); font-size: 1.1em; }
+.sl-title { font-size: 1.6em; margin: 0 0 .4em; }
+.context { margin: 0 0 .8em; padding: .6em .9em; background: var(--bg); border-radius: 10px; }
+.start-h { font-size: 2.6em; margin: .1em 0 .4em; }
+.start-grid { min-height: calc(100vh - 9em); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2.5em; align-items: center; max-width: 1650px; margin: 0 auto; }
+.start-grid .lead { font-size: 1.12em; }
+@media (max-width: 1000px) { .start-grid { grid-template-columns: 1fr; } }
+
+/* ось экспедиции */
+.axis { list-style: none; padding: 0; margin: 0 0 clamp(10px, 1.5vh, 22px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4em; counter-reset: s; }
+.axis li { display: flex; align-items: center; gap: .5em; padding: .4em .7em; border-radius: 10px; border: 2px solid var(--line); background: var(--card); font-size: .88em; color: var(--muted); position: relative; }
+.axis li.cur { border-color: var(--accent); color: var(--ink); font-weight: 700; }
+.axis li.done { background: #e9f1ec; border-color: #b9d2c3; color: var(--ink); }
+.axis .n { flex: 0 0 auto; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; background: var(--line); font-weight: 800; }
+.axis li.cur .n { background: var(--accent); color: #fff; }
+.axis li.done .n { background: var(--ok); color: #fff; }
+@media (max-width: 900px) { .axis { grid-template-columns: 1fr; } .axis li:not(.cur) .t { display: none; } .axis { grid-template-columns: repeat(5, auto); } }
+
+/* карточка источника */
+.src-card { padding: 1.2em 1.4em; }
+.src-card .src-ico { width: 100%; max-height: 22vh; object-fit: contain; background: #f4f0e8; border-radius: 10px; }
+.src-label { font-size: .78em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent2); margin: 1em 0 .3em; }
+.src-title { font-size: 1.15em; margin-bottom: .5em; }
+.src-text { font-family: var(--font-head); font-size: 1.2em; line-height: 1.5; margin: 0; }
+.src-links { font-size: .9em; margin-top: .8em; color: var(--muted); }
+.src-links a, .src-list a { color: var(--accent); }
+.src-dlg { max-width: min(92vw, 52em); font-size: 1.15em; }
+.src-dlg .src-text { font-size: 1.35em; }
+.src-dlg.wide { font-size: 1em; }
+.src-list li { margin: .5em 0; }
+.muted { color: var(--muted); }
+
+/* итог */
+.qualities { list-style: none; padding: 0; margin: 1em auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8em; max-width: 1500px; }
+.qualities li { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: .8em; display: flex; flex-direction: column; gap: .3em; align-items: center; animation: fadein .5s ease both; }
+.qualities img { width: 100%; max-height: 14vh; object-fit: contain; }
+.qualities b { font-family: var(--font-head); font-size: 1.1em; color: var(--accent); }
+.qualities span { font-size: .85em; color: var(--muted); }
+@media (max-width: 1000px) { .qualities { grid-template-columns: 1fr 1fr; } }
