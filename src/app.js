@@ -98,7 +98,7 @@ function sourcesDialog() {
     h("h3", {}, "Источники"),
     h("p", { class: "muted" }, "В интерактиве приведены пересказы документов, а не дословные цитаты."),
     h("ol", { class: "src-list" }, items),
-    h("p", { class: "muted" }, "Иллюстрация на стартовом экране: " + DATA.start.imgCaption + "."),
+    h("p", { class: "muted" }, DATA.start.imgCaption + "."),
     h("div", { class: "actions" }, h("button", { class: "btn", type: "button", onclick: () => dlg.close() }, "Закрыть")));
   dlg.addEventListener("close", () => dlg.remove());
   document.body.append(dlg);
@@ -109,7 +109,9 @@ function finalScreen() {
   header(-1);
   show(h("section", { class: "screen" },
     h("div", { class: "hero" },
-      h("h2", {}, DATA.final.heading),
+      h("div", { class: "fin-top" },
+        h("img", { src: DATA.final.img, alt: DATA.final.imgAlt }),
+        h("h2", {}, DATA.final.heading)),
       h("ol", { class: "qualities" }, DATA.slides.map((s, i) =>
         h("li", { style: `animation-delay:${i * 90}ms` }, h("img", { src: s.icon, alt: "" }), h("b", {}, s.quality), h("span", {}, s.title)))),
       h("p", { class: "class-q" }, h("b", {}, "Вопрос: "), DATA.final.question),
